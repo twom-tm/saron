@@ -221,12 +221,28 @@
       transform-origin: top left;
       background: transparent;
     }
+    .frame-tap-shield {
+      display: none; position: absolute; inset: 0; z-index: 4;
+      background: transparent; cursor: pointer;
+    }
+    .frame-viewport.is-touch-locked .frame-tap-shield { display: block; }
+    .frame-viewport.is-touch-locked iframe { pointer-events: none; }
 
     .card-foot {
       padding: 10px 14px;
       border-top: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between;
       font-size: 11px; color: var(--muted); gap: 8px;
+    }
+    .btn-scroll-toggle {
+      display: none;
+      background: var(--panel-2); color: var(--ink);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 3px 9px; font-size: 10.5px; cursor: pointer;
+    }
+    .btn-scroll-toggle.is-unlocked {
+      background: rgba(216, 195, 158, 0.2);
+      border-color: var(--accent); color: var(--accent);
     }
     .palette-dots { display: flex; gap: 5px; align-items: center; }
     .dot {
@@ -239,7 +255,7 @@
       display: none;
       flex-direction: column;
       align-items: center;
-      min-height: calc(100vh - 58px);
+      min-height: calc(100dvh - 58px);
       background: #0d0e11;
     }
     .single-shell.is-active { display: flex; }
@@ -256,7 +272,7 @@
     }
     .single-frame-wrap.is-device { padding: 20px 16px; }
     .single-frame {
-      width: 100%; height: calc(100vh - 98px);
+      width: 100%; height: calc(100dvh - 104px);
       border: 0; background: #fff;
       transition: width 0.3s ease, border-radius 0.3s ease;
     }
@@ -271,6 +287,9 @@
       box-shadow: 0 24px 60px rgba(0,0,0,0.55);
     }
 
+    .tab-row { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .tab-row::-webkit-scrollbar { display: none; }
+
     @media (max-width: 1180px) {
       .cards-grid.cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
@@ -280,11 +299,32 @@
       }
       .layout-toggles { display: none; }
     }
-    @media (max-width: 620px) {
-      .cards-grid, .cards-grid.cols-5, .cards-grid.cols-3, .cards-grid.cols-2 {
-        grid-template-columns: 1fr;
+    @media (max-width: 768px) {
+      #single-vw-toggles { display: none; }
+      .single-frame-wrap.is-device { padding: 0; }
+      .single-frame.vw-tablet, .single-frame.vw-mobile {
+        width: 100%; border: 0; border-radius: 0; box-shadow: none;
       }
-      .frame-viewport { height: 460px; }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 10px 14px; gap: 8px; }
+      .brand-area { width: 100%; justify-content: space-between; }
+      .tool-actions { width: 100%; justify-content: space-between; }
+      .c-field { min-width: 100%; }
+      .c-field input { font-size: 16px; }
+      .c-apply, .c-reset { flex: 1; text-align: center; padding: 10px 12px; }
+      .gallery-shell { padding: 14px 12px 40px; }
+      .cards-grid, .cards-grid.cols-5, .cards-grid.cols-3, .cards-grid.cols-2 {
+        grid-template-columns: 1fr; gap: 16px;
+      }
+      .card-head { flex-wrap: wrap; gap: 10px; }
+      .card-title-wrap { width: 100%; }
+      .card-actions { width: 100%; justify-content: flex-end; }
+      .frame-viewport { height: min(70dvh, 520px); }
+      .btn-scroll-toggle { display: inline-flex; align-items: center; }
+      .single-bar { padding: 8px 12px; gap: 8px; }
+      .single-info { width: 100%; font-size: 11.5px; }
+      .single-frame { height: calc(100dvh - 122px); }
     }
   </style>
 </head>
@@ -415,8 +455,9 @@
     ];
 
     const STORAGE_KEY = "salon_demo_custom_brand_v1";
+    const isSmallTouchScreen = window.matchMedia("(max-width: 720px)").matches;
     let currentCols = 3;
-    let previewDevice = "desktop"; // 'desktop' | 'mobile'
+    let previewDevice = isSmallTouchScreen ? "mobile" : "desktop"; // 'desktop' | 'mobile'
     let activeThemeIndex = 0;
 
     const cardsGrid = document.getElementById("cards-grid");
@@ -426,6 +467,18 @@
     const singleFrameWrap = document.getElementById("single-frame-wrap");
     const singleInfo = document.getElementById("single-info");
     const singleOpenTab = document.getElementById("single-open-tab");
+    const deviceHint = document.getElementById("device-hint");
+
+    function syncDeviceControlButtons() {
+      document.querySelectorAll("[data-preview-device]").forEach((b) =>
+        b.classList.toggle("is-active", b.getAttribute("data-preview-device") === previewDevice)
+      );
+      if (deviceHint) {
+        deviceHint.textContent = isSmallTouchScreen
+          ? "画面タップで全画面表示／「枠内スクロール」でそのまま縦読みできます"
+          : "各枠内をそのままスクロールして全体構成を確認できます";
+      }
+    }
 
     function buildCards() {
       cardsGrid.innerHTML = "";
@@ -443,12 +496,14 @@
               <button type="button" class="btn-expand" data-open-single="${idx}">全画面で見る</button>
             </div>
           </div>
-          <div class="frame-viewport ${t.darkBg ? "is-dark-bg" : ""}">
+          <div class="frame-viewport ${t.darkBg ? "is-dark-bg" : ""} ${isSmallTouchScreen ? "is-touch-locked" : ""}">
+            <div class="frame-tap-shield" data-open-single="${idx}" aria-label="${t.name}を全画面で見る"></div>
             <iframe src="${t.file}" title="${t.num} ${t.name}" loading="eager"></iframe>
           </div>
           <div class="card-foot">
-            <span>配色パレット</span>
+            <button type="button" class="btn-scroll-toggle" data-toggle-scroll>枠内スクロール: OFF</button>
             <div class="palette-dots">
+              <span style="margin-right:4px;">配色</span>
               ${t.colors.map((c) => `<span class="dot" style="background:${c}"></span>`).join("")}
             </div>
           </div>
@@ -459,6 +514,14 @@
         iframe.addEventListener("load", () => {
           postCustomToFrame(iframe);
         });
+
+        const vp = card.querySelector(".frame-viewport");
+        const scrollToggleBtn = card.querySelector("[data-toggle-scroll]");
+        scrollToggleBtn.addEventListener("click", () => {
+          const locked = vp.classList.toggle("is-touch-locked");
+          scrollToggleBtn.classList.toggle("is-unlocked", !locked);
+          scrollToggleBtn.textContent = locked ? "枠内スクロール: OFF" : "枠内スクロール: ON";
+        });
       });
 
       cardsGrid.querySelectorAll("[data-open-single]").forEach((btn) => {
@@ -467,6 +530,7 @@
         });
       });
 
+      syncDeviceControlButtons();
       rescaleAllFrames();
     }
 

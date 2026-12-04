@@ -106,6 +106,7 @@
       .sl-modal-backdrop.is-open { display: flex; opacity: 1; }
       .sl-modal-card {
         width: 100%; max-width: 480px;
+        max-height: 90dvh; overflow-y: auto;
         background: ${isDark ? "#151518" : "#ffffff"};
         color: ${isDark ? "#f4f2ed" : "#181818"};
         border: 1px solid ${isDark ? "rgba(255,255,255,0.14)" : "rgba(0,0,0,0.1)"};
@@ -114,6 +115,12 @@
         box-shadow: 0 24px 60px rgba(0,0,0,0.28);
         font-family: "Noto Sans JP", "Hiragino Sans", sans-serif;
         position: relative;
+      }
+      @media (max-width: 540px) {
+        .sl-modal-backdrop { padding: 12px; align-items: flex-end; }
+        .sl-modal-card { padding: 24px 18px 26px; border-radius: 18px; }
+        .sl-form-grid { grid-template-columns: 1fr !important; }
+        .sl-form-input, .sl-form-select { font-size: 16px !important; }
       }
       .sl-modal-close {
         position: absolute; top: 16px; right: 16px;
@@ -278,11 +285,32 @@
     });
   }
 
+  function initMobileNav() {
+    const btn = document.querySelector("[data-mob-menu-btn]");
+    const drawer = document.querySelector("[data-mob-drawer]");
+    if (!btn || !drawer) return;
+
+    function setOpen(open) {
+      drawer.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+
+    btn.addEventListener("click", () => {
+      setOpen(!drawer.classList.contains("is-open"));
+    });
+
+    drawer.querySelectorAll("a, button").forEach((el) => {
+      el.addEventListener("click", () => setOpen(false));
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const data = getMergedData();
     applyBrandText(data);
     initReveal();
     initFaq();
+    initMobileNav();
     initBookingModal(data);
     initMessageSync();
   });

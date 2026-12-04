@@ -228,19 +228,65 @@
       display: flex; justify-content: space-between; font-size: 11px; color: #6f6c66; flex-wrap: wrap; gap: 10px;
     }
 
+    .hdr-actions { display: flex; align-items: center; gap: 10px; }
+    .mob-menu-btn {
+      display: none; width: 38px; height: 38px;
+      border: 1px solid rgba(203,183,146,0.5); background: rgba(255,255,255,0.03); color: var(--gold);
+      align-items: center; justify-content: center; cursor: pointer;
+    }
+    .mob-drawer {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: #09090b; color: var(--ink);
+      padding: 86px 28px 36px; flex-direction: column; justify-content: space-between;
+    }
+    .mob-drawer.is-open { display: flex; }
+    .mob-drawer-links { display: flex; flex-direction: column; gap: 16px; }
+    .mob-drawer-links a {
+      font-family: var(--font-en); font-size: 28px; letter-spacing: 0.2em;
+      border-bottom: 1px solid var(--line); padding-bottom: 10px;
+    }
+    .mob-dock { display: none; }
+
     @media (max-width: 960px) {
       .menu-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 760px) {
       .nav { display: none; }
+      .mob-menu-btn { display: inline-flex; }
       .phil-grid, .salon-grid, .promise-row, .menu-grid { grid-template-columns: 1fr; }
       .phil-visual, .salon-box { border-left: none; border-top: 1px solid var(--line); }
+      .phil-visual, .salon-photo { min-height: 240px; }
       .p-cell { border-right: none; border-bottom: 1px solid var(--line); }
       .p-cell:last-child { border-bottom: none; }
-      .phil-text, .salon-box { padding: 30px 24px; }
-      .hero { min-height: 480px; }
-      .hero-scrim { background: linear-gradient(180deg, rgba(11,11,13,0.35) 0%, rgba(11,11,13,0.92) 72%); }
-      .hero-inner { padding-top: 160px; }
+      .phil-text, .salon-box { padding: 28px 20px; }
+      .hero { min-height: 500px; }
+      .hero-bg { object-position: 76% 12%; }
+      .hero-scrim { background: linear-gradient(180deg, rgba(11,11,13,0.1) 0%, rgba(11,11,13,0.76) 50%, rgba(11,11,13,0.96) 76%); }
+      .hero-inner { padding: 210px 20px 46px; }
+    }
+    @media (max-width: 640px) {
+      .hdr-inner { padding: 12px 16px; }
+      .logo { font-size: 20px; letter-spacing: 0.22em; }
+      .hdr-actions .btn-dark-pill { padding: 8px 12px; font-size: 10.5px; letter-spacing: 0.1em; }
+      .hero-title { font-size: clamp(32px, 9.5vw, 48px); }
+      .wrap { padding: 48px 18px; }
+      .salon-dl div { grid-template-columns: 76px 1fr; }
+      .ftr { padding: 34px 18px 92px; }
+      .mob-dock {
+        display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px;
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
+        background: rgba(11,11,13,0.94); backdrop-filter: blur(12px);
+        border-top: 1px solid var(--line);
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      }
+      .mob-dock a, .mob-dock button {
+        width: 100%; justify-content: center; text-align: center;
+        padding: 11px 10px; font-size: 11.5px; letter-spacing: 0.1em;
+      }
+      .mob-dock-outline {
+        border: 1px solid var(--line); color: var(--muted); background: var(--surface);
+        display: flex; align-items: center;
+      }
     }
   </style>
 </head>
@@ -254,9 +300,23 @@
         <a href="#salon">SALON</a>
         <a href="#access">ACCESS</a>
       </nav>
-      <a href="#reserve" class="btn-dark-pill" data-open-reserve="FACIAL">ご予約はこちら <span>&rsaquo;</span></a>
+      <div class="hdr-actions">
+        <a href="#reserve" class="btn-dark-pill" data-open-reserve="FACIAL">ご予約はこちら <span>&rsaquo;</span></a>
+        <button type="button" class="mob-menu-btn" data-mob-menu-btn aria-label="メニューを開く" aria-expanded="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
+  <div class="mob-drawer" data-mob-drawer>
+    <div class="mob-drawer-links">
+      <a href="#philosophy">PHILOSOPHY</a>
+      <a href="#menu">MENU</a>
+      <a href="#salon">SALON</a>
+      <a href="#access">ACCESS</a>
+    </div>
+    <button type="button" class="btn-dark-pill" style="width:100%; justify-content:center; padding:14px;" data-open-reserve="FACIAL">ご予約はこちら &rsaquo;</button>
+  </div>
 
   <section class="hero">
     <img class="hero-bg" src="../images/hero-dark.jpg" alt="Dark Luxury Beauty Portrait" />
@@ -406,6 +466,11 @@
       <span>© 2026 <span data-bind="brandName">SÉLÈNE</span> Dark Luxury Concept (Demo 03)</span>
     </div>
   </footer>
+
+  <div class="mob-dock">
+    <a href="#menu" class="mob-dock-outline">MENU</a>
+    <button type="button" class="btn-dark-pill" style="background:var(--gold); color:#0b0b0d; border-color:var(--gold); font-weight:700;" data-open-reserve="FACIAL">ご予約はこちら &rsaquo;</button>
+  </div>
 
   <script src="../assets/salon-data.js"></script>
   <script src="../assets/salon-common.js"></script>
