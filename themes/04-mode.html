@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SÉLÈNE | 04 モード型</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Oswald:wght@500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f6f4;
+      --paper: #ffffff;
+      --ink: #111111;
+      --muted: #5e5e5a;
+      --grid: #191919;
+      --soft-line: #d6d6d2;
+      --font-display: "Oswald", "Syne", sans-serif;
+      --font-syne: "Syne", sans-serif;
+      --font-sans: "Noto Sans JP", "Hiragino Sans", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    [data-reveal] {
+      opacity: 0; transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+
+    /* Header */
+    .hdr {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(246,246,244,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--grid);
+    }
+    .hdr-inner {
+      max-width: 1240px; margin: 0 auto;
+      display: grid; grid-template-columns: auto 1fr auto; align-items: stretch;
+    }
+    .logo {
+      padding: 15px 28px; border-right: 1px solid var(--grid);
+      font-family: var(--font-display); font-size: 26px; font-weight: 700;
+      letter-spacing: 0.14em; display: flex; align-items: center;
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: center; gap: 32px;
+      padding: 0 24px;
+    }
+    .nav a {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+    .btn-block {
+      background: var(--ink); color: #fff;
+      padding: 0 28px; display: inline-flex; align-items: center; gap: 10px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
+      border: none; border-left: 1px solid var(--grid); cursor: pointer;
+      transition: background 0.25s, color 0.25s;
+      white-space: nowrap;
+    }
+    .btn-block:hover { background: #30302e; }
+
+    /* Hero Asymmetric Grid */
+    .hero {
+      max-width: 1240px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.02fr 1fr;
+      border-left: 1px solid var(--grid);
+      border-right: 1px solid var(--grid);
+      border-bottom: 1px solid var(--grid);
+      background: var(--paper);
+    }
+    .hero-left {
+      padding: 58px 42px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border-right: 1px solid var(--grid);
+      position: relative;
+    }
+    .hero-idx {
+      font-family: var(--font-syne); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.24em; color: var(--muted);
+      display: flex; justify-content: space-between;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(54px, 7.2vw, 96px);
+      line-height: 0.9; letter-spacing: 0.01em;
+      margin: 28px 0 18px;
+    }
+    .hero-jp { font-size: 20px; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 12px; }
+    .hero-copy { font-size: 13px; color: var(--muted); max-width: 390px; line-height: 1.8; margin-bottom: 26px; }
+    .btn-sharp {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--ink); color: #fff;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+      padding: 13px 24px; width: fit-content; border: 1px solid var(--ink);
+      cursor: pointer; transition: all 0.25s;
+    }
+    .btn-sharp:hover { background: #fff; color: var(--ink); }
+
+    .hero-right {
+      display: grid; grid-template-rows: 1fr auto; background: #ecece9;
+    }
+    .hero-img-wrap { overflow: hidden; min-height: 440px; position: relative; }
+    .hero-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover; object-position: 62% 20%;
+      filter: grayscale(100%) contrast(1.1);
+    }
+    .hero-ticker {
+      border-top: 1px solid var(--grid); background: var(--ink); color: #fff;
+      padding: 10px 20px; font-family: var(--font-syne); font-size: 11px;
+      letter-spacing: 0.24em; display: flex; justify-content: space-between;
+    }
+
+    /* Bento Editorial Menu Grid (Matching Panel 4) */
+    .grid-wrap {
+      max-width: 1240px; margin: 0 auto;
+      border-left: 1px solid var(--grid);
+      border-right: 1px solid var(--grid);
+    }
+    .bento-menu {
+      display: grid; grid-template-columns: 0.9fr 1.25fr 0.85fr;
+      border-bottom: 1px solid var(--grid);
+      background: var(--paper);
+    }
+    .bento-col-info {
+      padding: 38px 30px; border-right: 1px solid var(--grid);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .bento-tag {
+      font-family: var(--font-syne); font-size: 12px; font-weight: 700;
+      letter-spacing: 0.22em; margin-bottom: 12px;
+    }
+    .bento-lead { font-size: 17px; font-weight: 700; line-height: 1.55; margin-bottom: 22px; }
+    .mode-menu-links { list-style: none; border-top: 1px solid var(--soft-line); }
+    .mode-menu-links li {
+      border-bottom: 1px solid var(--soft-line);
+    }
+    .mode-menu-links button {
+      width: 100%; background: none; border: none; padding: 12px 0;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; font-weight: 700; cursor: pointer; color: var(--ink);
+      text-align: left;
+    }
+    .mode-menu-links button:hover { padding-left: 6px; transition: padding 0.2s; }
+    .mode-menu-links span { font-family: var(--font-display); font-size: 17px; letter-spacing: 0.04em; }
+
+    .bento-macro {
+      border-right: 1px solid var(--grid); overflow: hidden; min-height: 330px; position: relative;
+    }
+    .bento-macro img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: grayscale(90%) contrast(1.06); transition: transform 0.6s ease;
+    }
+    .bento-macro:hover img { transform: scale(1.04); }
+    .bento-caption {
+      position: absolute; left: 16px; bottom: 16px;
+      background: rgba(17,17,17,0.88); color: #fff;
+      font-size: 11px; letter-spacing: 0.14em; padding: 5px 12px;
+    }
+    .bento-stone { overflow: hidden; min-height: 330px; position: relative; }
+    .bento-stone img {
+      width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.08);
+    }
+
+    /* 4-Cell Visual Menu Strip */
+    .cards-4 {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--grid);
+    }
+    .m-cell {
+      background: var(--paper); border-right: 1px solid var(--grid);
+      display: flex; flex-direction: column;
+    }
+    .m-cell:last-child { border-right: none; }
+    .m-cell-img { aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 1px solid var(--grid); }
+    .m-cell-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: grayscale(100%) contrast(1.05); transition: filter 0.4s, transform 0.5s;
+    }
+    .m-cell:hover .m-cell-img img { filter: grayscale(0%); transform: scale(1.04); }
+    .m-cell-body { padding: 20px 20px 22px; flex: 1; display: flex; flex-direction: column; }
+    .m-num { font-family: var(--font-syne); font-size: 11px; color: var(--muted); letter-spacing: 0.16em; margin-bottom: 4px; }
+    .m-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .m-desc { font-size: 12px; color: var(--muted); line-height: 1.7; flex: 1; }
+    .m-foot {
+      margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--soft-line);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .m-price { font-family: var(--font-display); font-size: 22px; }
+    .m-act {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      background: var(--ink); color: #fff; border: none; padding: 6px 12px; cursor: pointer;
+    }
+
+    /* Salon Row (Matching Panel 4 Bottom) */
+    .salon-row {
+      display: grid; grid-template-columns: 1.35fr 1fr;
+      border-bottom: 1px solid var(--grid);
+      background: var(--paper);
+    }
+    .salon-photo {
+      border-right: 1px solid var(--grid); min-height: 360px; overflow: hidden;
+    }
+    .salon-photo img {
+      width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.05);
+    }
+    .salon-copy {
+      padding: 42px 36px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .salon-copy h2 { font-family: var(--font-display); font-size: 40px; letter-spacing: 0.05em; margin-bottom: 8px; }
+    .salon-copy .lead { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+    .salon-info { border-top: 1px solid var(--soft-line); margin: 18px 0 22px; }
+    .salon-info div {
+      display: grid; grid-template-columns: 88px 1fr; gap: 10px;
+      padding: 8px 0; border-bottom: 1px solid var(--soft-line); font-size: 12px;
+    }
+    .salon-info dt { font-weight: 700; color: var(--muted); }
+
+    /* Trust Bar */
+    .trust-3 {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--grid);
+      background: var(--bg);
+    }
+    .trust-cell {
+      padding: 28px 26px; border-right: 1px solid var(--grid);
+    }
+    .trust-cell:last-child { border-right: none; }
+    .trust-cell span { font-family: var(--font-syne); font-size: 11px; letter-spacing: 0.2em; color: var(--muted); }
+    .trust-cell h3 { font-size: 15px; font-weight: 700; margin: 6px 0; }
+    .trust-cell p { font-size: 12px; color: var(--muted); }
+
+    /* Footer */
+    .ftr {
+      background: var(--ink); color: #fff;
+      padding: 30px 28px;
+    }
+    .ftr-inner {
+      max-width: 1240px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px;
+    }
+    .ftr-logo { font-family: var(--font-display); font-size: 28px; letter-spacing: 0.14em; }
+    .ftr-sub { font-family: var(--font-syne); font-size: 12px; letter-spacing: 0.22em; color: #aaa; margin-left: 18px; }
+    .btn-inv {
+      background: #fff; color: var(--ink); border: none;
+      padding: 12px 24px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .hero, .bento-menu, .salon-row { grid-template-columns: 1fr; }
+      .hero-left, .bento-col-info, .bento-macro, .salon-photo { border-right: none; border-bottom: 1px solid var(--grid); }
+      .cards-4 { grid-template-columns: repeat(2, 1fr); }
+      .m-cell { border-bottom: 1px solid var(--grid); }
+      .trust-3 { grid-template-columns: 1fr; }
+      .trust-cell { border-right: none; border-bottom: 1px solid var(--grid); }
+    }
+    @media (max-width: 640px) {
+      .nav { display: none; }
+      .hdr-inner { grid-template-columns: 1fr auto; }
+      .cards-4 { grid-template-columns: 1fr; }
+      .m-cell { border-right: none; }
+      .hero-left { padding: 36px 22px; }
+    }
+  </style>
+</head>
+<body data-theme-label="04 モード型" data-modal-tone="light">
+  <header class="hdr">
+    <div class="hdr-inner">
+      <a href="#" class="logo" data-bind="brandName">SÉLÈNE</a>
+      <nav class="nav">
+        <a href="#concept">CONCEPT</a>
+        <a href="#menu">MENU</a>
+        <a href="#salon">SALON</a>
+        <a href="#access">ACCESS</a>
+      </nav>
+      <button type="button" class="btn-block" data-open-reserve="EYE">ご予約はこちら &rsaquo;</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-idx">
+        <span data-bind="locationTag">OMOTESANDO / TOKYO</span>
+        <span>EDITION 04 // MODE</span>
+      </div>
+      <div>
+        <h1 class="hero-title">BEAUTY,<br />BE YOURSELF.</h1>
+        <p class="hero-jp">美しさは、つくれる。</p>
+        <p class="hero-copy" data-bind="philosophyBody">
+          SÉLÈNEは、あなたの美と健康をずっとそばで支える完全個室プライベートサロン。構築的なケアと確かな技術で、揺るがない素肌へ。
+        </p>
+        <a href="#menu" class="btn-sharp">コンセプトを見る &rsaquo;</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-wrap">
+        <img src="../images/hero-monotone.jpg" alt="モードエディトリアルビューティービジュアル" />
+      </div>
+      <div class="hero-ticker">
+        <span>NO COURSE CONTRACT</span>
+        <span>PRIVATE SUITE</span>
+        <span>MEDICAL PARTNER</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="grid-wrap" id="concept">
+    <section class="bento-menu" id="menu" data-reveal>
+      <div class="bento-col-info">
+        <div>
+          <div class="bento-tag">MENU INDEX</div>
+          <p class="bento-lead">理想に合わせた、<br />オーダーメイドケア。</p>
+        </div>
+        <ul class="mode-menu-links">
+          <li><button type="button" data-open-reserve="EYE">01 眉毛デザイン・HBL <span>¥5,800</span></button></li>
+          <li><button type="button" data-open-reserve="LED">02 CLEAR LED 脱毛 <span>¥4,400〜</span></button></li>
+          <li><button type="button" data-open-reserve="FACIAL">03 毛穴・水光フェイシャル <span>¥8,800</span></button></li>
+          <li><button type="button" data-open-reserve="BODY">04 巡りボディケア <span>¥9,500</span></button></li>
+        </ul>
+      </div>
+      <div class="bento-macro">
+        <img src="../images/menu-eyebrow.jpg" alt="アイブロウ・目元マクロ" />
+        <span class="bento-caption">EYEBROW &amp; SKIN PRECISION</span>
+      </div>
+      <div class="bento-stone">
+        <img src="../images/mood-stone-mode.jpg" alt="構築的な石材と光の陰影" />
+      </div>
+    </section>
+
+    <section class="cards-4" data-reveal>
+      <article class="m-cell">
+        <div class="m-cell-img"><img src="../images/menu-eyebrow.jpg" alt="EYE" /></div>
+        <div class="m-cell-body">
+          <div class="m-num">01 / EYE</div>
+          <h3 class="m-title">眉毛デザイン・HBL</h3>
+          <p class="m-desc">骨格に合わせて毛流れをデザインし、洗練された立体眉へ。</p>
+          <div class="m-foot">
+            <span class="m-price">¥5,800</span>
+            <button type="button" class="m-act" data-open-reserve="EYE">BOOK</button>
+          </div>
+        </div>
+      </article>
+      <article class="m-cell">
+        <div class="m-cell-img"><img src="../images/menu-led.jpg" alt="LED" /></div>
+        <div class="m-cell-body">
+          <div class="m-num">02 / LED</div>
+          <h3 class="m-title">CLEAR LED 脱毛</h3>
+          <p class="m-desc">痛みレス・産毛対応。トレーニーや男性のボディケアにも。</p>
+          <div class="m-foot">
+            <span class="m-price">¥4,400〜</span>
+            <button type="button" class="m-act" data-open-reserve="LED">BOOK</button>
+          </div>
+        </div>
+      </article>
+      <article class="m-cell">
+        <div class="m-cell-img"><img src="../images/menu-facial.jpg" alt="FACIAL" /></div>
+        <div class="m-cell-body">
+          <div class="m-num">03 / FACIAL</div>
+          <h3 class="m-title">毛穴洗浄・ピーリング</h3>
+          <p class="m-desc">LHAピーリングと美容成分導入でクリアな水光肌へ導きます。</p>
+          <div class="m-foot">
+            <span class="m-price">¥8,800</span>
+            <button type="button" class="m-act" data-open-reserve="FACIAL">BOOK</button>
+          </div>
+        </div>
+      </article>
+      <article class="m-cell">
+        <div class="m-cell-img"><img src="../images/menu-body.jpg" alt="BODY" /></div>
+        <div class="m-cell-body">
+          <div class="m-num">04 / BODY</div>
+          <h3 class="m-title">ボディケア</h3>
+          <p class="m-desc">深部のこわばりを整え、美しい姿勢とラインを引き出します。</p>
+          <div class="m-foot">
+            <span class="m-price">¥9,500</span>
+            <button type="button" class="m-act" data-open-reserve="BODY">BOOK</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="trust-3" data-reveal>
+      <div class="trust-cell">
+        <span>POLICY 01</span>
+        <h3>完全都度払い制</h3>
+        <p>コース契約やローン不要。必要な時に1回ごとの明瞭会計でご利用いただけます。</p>
+      </div>
+      <div class="trust-cell">
+        <span>POLICY 02</span>
+        <h3>強引な勧誘ゼロ</h3>
+        <p>お悩みや目的に沿った的確なアドバイスのみをご提案いたします。</p>
+      </div>
+      <div class="trust-cell">
+        <span>POLICY 03</span>
+        <h3>完全個室 × 医療提携</h3>
+        <p>女性施術者による完全プライベート対応と医療提携による安心体制。</p>
+      </div>
+    </section>
+
+    <section class="salon-row" id="salon" data-reveal>
+      <div class="salon-photo">
+        <img src="../images/salon-interior-light.jpg" alt="ミニマルで洗練されたサロンの内装" />
+      </div>
+      <div class="salon-copy" id="access">
+        <div>
+          <h2>SALON</h2>
+          <p class="lead">洗練された空間で、あなただけの時間を。</p>
+          <p style="font-size:13px; color:var(--muted);">
+            無駄を削ぎ落とした静かな建築空間。プライバシーが守られた完全個室で、心身をリセットする特別な体験を。
+          </p>
+          <dl class="salon-info">
+            <div><dt>ADDRESS</dt><dd data-bind="address">〒107-0062 東京都港区南青山 5-12-8 エクラ南青山 4F（仮）</dd></div>
+            <div><dt>ACCESS</dt><dd data-bind="access">東京メトロ「表参道駅」B1出口より徒歩3分</dd></div>
+            <div><dt>HOURS</dt><dd data-bind="hours">10:00 – 21:00（最終受付 20:00 / 不定休）</dd></div>
+            <div><dt>MEDICAL</dt><dd data-bind="medical">表参道スキンクリニック（医療提携・仮）</dd></div>
+          </dl>
+        </div>
+        <button type="button" class="btn-sharp" data-open-reserve="LED">サロンについて・ご予約 &rarr;</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ftr">
+    <div class="ftr-inner">
+      <div>
+        <span class="ftr-logo" data-bind="brandName">SÉLÈNE</span>
+        <span class="ftr-sub">BEAUTY, BE YOURSELF.</span>
+      </div>
+      <button type="button" class="btn-inv" data-open-reserve="LED">ご予約はこちら &rsaquo;</button>
+    </div>
+  </footer>
+
+  <script src="../assets/salon-data.js"></script>
+  <script src="../assets/salon-common.js"></script>
+</body>
+</html>

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SÉLÈNE | 03 ダークラグジュアリー</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --surface: #141417;
+      --surface-2: #1b1b20;
+      --ink: #f3efe7;
+      --muted: #a29d93;
+      --gold: #cbb792;
+      --line: rgba(255,255,255,0.12);
+      --font-en: "Cinzel", "Cormorant Garamond", serif;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      --font-sans: "Noto Sans JP", "Hiragino Sans", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    [data-reveal] {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+
+    /* Header */
+    .hdr {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11,11,13,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .hdr-inner {
+      max-width: 1180px; margin: 0 auto; padding: 16px 28px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      font-family: var(--font-en);
+      font-size: 24px; letter-spacing: 0.28em; font-weight: 500;
+    }
+    .nav { display: flex; gap: 32px; }
+    .nav a {
+      font-size: 11px; letter-spacing: 0.22em; color: var(--muted);
+      transition: color 0.25s;
+    }
+    .nav a:hover { color: var(--gold); }
+    .btn-dark-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 22px;
+      border: 1px solid rgba(203,183,146,0.55);
+      background: rgba(255,255,255,0.04);
+      color: var(--ink);
+      font-size: 11px; letter-spacing: 0.18em;
+      cursor: pointer; transition: all 0.3s;
+      white-space: nowrap;
+    }
+    .btn-dark-pill:hover { background: var(--gold); color: #0b0b0d; border-color: var(--gold); }
+
+    /* Hero */
+    .hero {
+      position: relative; min-height: 600px;
+      display: flex; align-items: center;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: 75% 20%;
+    }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(11,11,13,0.92) 0%, rgba(11,11,13,0.72) 45%, rgba(11,11,13,0.12) 80%);
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 1180px; width: 100%; margin: 0 auto; padding: 90px 28px;
+    }
+    .hero-kicker {
+      font-family: var(--font-en); font-size: 11px;
+      letter-spacing: 0.34em; color: var(--gold); margin-bottom: 18px;
+    }
+    .hero-title {
+      font-family: var(--font-en);
+      font-size: clamp(44px, 6.2vw, 76px);
+      font-weight: 400; line-height: 1.08; letter-spacing: 0.08em;
+      margin-bottom: 20px;
+    }
+    .hero-sub {
+      font-family: var(--font-serif);
+      font-size: 16px; color: var(--muted); letter-spacing: 0.14em;
+      margin-bottom: 34px;
+    }
+
+    /* Philosophy Split */
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 80px 28px; }
+    .phil-grid {
+      display: grid; grid-template-columns: 1fr 1.05fr;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .phil-text {
+      padding: 52px 46px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .eyebrow-gold {
+      font-family: var(--font-en); font-size: 12px;
+      letter-spacing: 0.3em; color: var(--gold); margin-bottom: 12px;
+    }
+    .sec-serif {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 400; line-height: 1.5; letter-spacing: 0.08em; margin-bottom: 18px;
+    }
+    .phil-body { font-size: 13.5px; color: var(--muted); line-height: 1.95; margin-bottom: 28px; }
+    .phil-visual {
+      position: relative; min-height: 360px; overflow: hidden;
+      border-left: 1px solid var(--line);
+    }
+    .phil-visual img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: grayscale(100%) contrast(1.28) brightness(0.66);
+      transition: transform 0.8s ease;
+    }
+    .phil-visual:hover img { transform: scale(1.04); }
+
+    /* Menu */
+    .sec-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 36px; gap: 16px;
+    }
+    .sec-en-title {
+      font-family: var(--font-en); font-size: clamp(28px, 3.6vw, 42px);
+      letter-spacing: 0.16em; font-weight: 400;
+    }
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+    }
+    .d-card {
+      background: var(--surface); border: 1px solid var(--line);
+      overflow: hidden; transition: border-color 0.3s, transform 0.35s;
+      display: flex; flex-direction: column;
+    }
+    .d-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .d-img { aspect-ratio: 4 / 3.4; overflow: hidden; position: relative; }
+    .d-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: contrast(1.06) brightness(0.86);
+      transition: transform 0.65s ease, filter 0.45s ease;
+    }
+    .d-card:hover .d-img img { transform: scale(1.06); filter: brightness(0.98); }
+    .d-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .d-code {
+      font-family: var(--font-en); font-size: 11px; letter-spacing: 0.24em;
+      color: var(--gold); margin-bottom: 4px;
+    }
+    .d-title { font-family: var(--font-serif); font-size: 17px; margin-bottom: 8px; }
+    .d-desc { font-size: 12px; color: var(--muted); line-height: 1.75; flex: 1; }
+    .d-foot {
+      margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .d-price { font-family: var(--font-en); font-size: 20px; color: var(--ink); letter-spacing: 0.06em; }
+    .d-btn {
+      font-size: 11px; letter-spacing: 0.14em; color: var(--gold);
+      background: none; border: none; cursor: pointer;
+    }
+
+    /* Promises */
+    .promise-row {
+      margin-top: 48px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line); background: var(--surface-2);
+    }
+    .p-cell {
+      padding: 28px 26px; border-right: 1px solid var(--line);
+    }
+    .p-cell:last-child { border-right: none; }
+    .p-num { font-family: var(--font-en); font-size: 11px; letter-spacing: 0.25em; color: var(--gold); margin-bottom: 6px; }
+    .p-cell h3 { font-family: var(--font-serif); font-size: 16px; margin-bottom: 6px; }
+    .p-cell p { font-size: 12px; color: var(--muted); line-height: 1.75; }
+
+    /* Salon Suite */
+    .salon-grid {
+      display: grid; grid-template-columns: 1.25fr 1fr;
+      border: 1px solid var(--line); background: var(--surface);
+    }
+    .salon-photo { min-height: 380px; overflow: hidden; }
+    .salon-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .salon-box {
+      padding: 44px 40px; border-left: 1px solid var(--line);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .salon-dl { margin: 20px 0 26px; border-top: 1px solid var(--line); }
+    .salon-dl div {
+      display: grid; grid-template-columns: 92px 1fr; gap: 10px;
+      padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 12px;
+    }
+    .salon-dl dt { color: var(--gold); letter-spacing: 0.08em; }
+    .salon-dl dd { color: var(--muted); }
+
+    /* Footer */
+    .ftr {
+      border-top: 1px solid var(--line);
+      padding: 42px 28px; background: #070709;
+    }
+    .ftr-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+    }
+    .ftr-copy {
+      max-width: 1180px; margin: 24px auto 0; padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; justify-content: space-between; font-size: 11px; color: #6f6c66; flex-wrap: wrap; gap: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .nav { display: none; }
+      .phil-grid, .salon-grid, .promise-row, .menu-grid { grid-template-columns: 1fr; }
+      .phil-visual, .salon-box { border-left: none; border-top: 1px solid var(--line); }
+      .p-cell { border-right: none; border-bottom: 1px solid var(--line); }
+      .p-cell:last-child { border-bottom: none; }
+      .phil-text, .salon-box { padding: 30px 24px; }
+      .hero { min-height: 480px; }
+      .hero-scrim { background: linear-gradient(180deg, rgba(11,11,13,0.35) 0%, rgba(11,11,13,0.92) 72%); }
+      .hero-inner { padding-top: 160px; }
+    }
+  </style>
+</head>
+<body data-theme-label="03 ダークラグジュアリー" data-modal-tone="dark">
+  <header class="hdr">
+    <div class="hdr-inner">
+      <a href="#" class="logo" data-bind="brandName">SÉLÈNE</a>
+      <nav class="nav">
+        <a href="#philosophy">PHILOSOPHY</a>
+        <a href="#menu">MENU</a>
+        <a href="#salon">SALON</a>
+        <a href="#access">ACCESS</a>
+      </nav>
+      <a href="#reserve" class="btn-dark-pill" data-open-reserve="FACIAL">ご予約はこちら <span>&rsaquo;</span></a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img class="hero-bg" src="../images/hero-dark.jpg" alt="Dark Luxury Beauty Portrait" />
+    <div class="hero-scrim"></div>
+    <div class="hero-inner">
+      <p class="hero-kicker" data-bind="locationTag">OMOTESANDO / PRIVATE SANCTUARY</p>
+      <h1 class="hero-title">BEAUTY,<br />BE YOURSELF.</h1>
+      <p class="hero-sub">より美しく、より健やかに。静謐な夜の隠れ家サロン。</p>
+      <a href="#philosophy" class="btn-dark-pill">コンセプトを見る <span>&rsaquo;</span></a>
+    </div>
+  </section>
+
+  <section id="philosophy" class="wrap" data-reveal>
+    <div class="phil-grid">
+      <div class="phil-text">
+        <span class="eyebrow-gold">OUR PHILOSOPHY</span>
+        <h2 class="sec-serif">あなたの美しさに、<br />本気で向き合う。</h2>
+        <p class="phil-body" data-bind="philosophyBody">
+          SÉLÈNEは、ただ施術を行う場所ではなく、あなたの人生と素肌に寄り添う存在でありたい。それが私たちの想いです。確かなLED技術と医療提携、そして心ほどける完全個室で本質的な美を磨きます。
+        </p>
+        <div>
+          <a href="#menu" class="btn-dark-pill">メニューを見る &rsaquo;</a>
+        </div>
+      </div>
+      <div class="phil-visual">
+        <img src="../images/mood-stone-mode.jpg" alt="光と影の造形美" />
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="wrap" style="padding-top: 10px;" data-reveal>
+    <div class="sec-header">
+      <div>
+        <span class="eyebrow-gold">TREATMENT</span>
+        <h2 class="sec-en-title">MENU</h2>
+      </div>
+      <span style="font-size:12px; color:var(--muted);">完全都度払い / オーダーメイド施術</span>
+    </div>
+
+    <div class="menu-grid">
+      <article class="d-card">
+        <div class="d-img"><img src="../images/menu-led.jpg" alt="LED脱毛" /></div>
+        <div class="d-body">
+          <div class="d-code">01 / LED</div>
+          <h3 class="d-title">CLEAR LED 脱毛</h3>
+          <p class="d-desc">熱刺激を抑え、産毛・日焼け肌・トレーニーの方のボディケアにも最適な次世代LED脱毛。</p>
+          <div class="d-foot">
+            <span class="d-price">¥4,400〜</span>
+            <button class="d-btn" type="button" data-open-reserve="LED">RESERVE &rsaquo;</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="d-card">
+        <div class="d-img"><img src="../images/menu-facial.jpg" alt="フェイシャル" /></div>
+        <div class="d-body">
+          <div class="d-code">02 / FACIAL</div>
+          <h3 class="d-title">水光フェイシャル</h3>
+          <p class="d-desc">毛穴洗浄＋LHAピーリング＋幹細胞導入。静かに発光するような上質な艶肌へ。</p>
+          <div class="d-foot">
+            <span class="d-price">¥8,800</span>
+            <button class="d-btn" type="button" data-open-reserve="FACIAL">RESERVE &rsaquo;</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="d-card">
+        <div class="d-img"><img src="../images/menu-eyebrow.jpg" alt="アイブロウ" /></div>
+        <div class="d-body">
+          <div class="d-code">03 / EYE</div>
+          <h3 class="d-title">骨格アイブロウ・HBL</h3>
+          <p class="d-desc">お顔のバランスを見極めた立体的な眉設計。男性・女性ともに凛とした目元へ。</p>
+          <div class="d-foot">
+            <span class="d-price">¥5,800</span>
+            <button class="d-btn" type="button" data-open-reserve="EYE">RESERVE &rsaquo;</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="d-card">
+        <div class="d-img"><img src="../images/menu-body.jpg" alt="ボディケア" /></div>
+        <div class="d-body">
+          <div class="d-code">04 / BODY</div>
+          <h3 class="d-title">極上ボディケア</h3>
+          <p class="d-desc">深い緊張を緩め、シルエットと巡りを整えるラグジュアリー・メンテナンス。</p>
+          <div class="d-foot">
+            <span class="d-price">¥9,500</span>
+            <button class="d-btn" type="button" data-open-reserve="BODY">RESERVE &rsaquo;</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="promise-row">
+      <div class="p-cell">
+        <div class="p-num">PROMISE 01</div>
+        <h3>明朗な完全都度払い</h3>
+        <p>コース契約や事前の一括請求はありません。1回ごとの明快な料金設計です。</p>
+      </div>
+      <div class="p-cell">
+        <div class="p-num">PROMISE 02</div>
+        <h3>強引な勧誘は一切なし</h3>
+        <p>静かにリラックスしてお過ごしいただけるよう、不要なセールスは行いません。</p>
+      </div>
+      <div class="p-cell">
+        <div class="p-num">PROMISE 03</div>
+        <h3>完全個室 × 医療提携</h3>
+        <p>全室プライベートスイート。経験豊かな女性施術者と提携クリニックが支えます。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="salon" class="wrap" style="padding-top: 10px;" data-reveal>
+    <div class="salon-grid" id="access">
+      <div class="salon-photo">
+        <img src="../images/salon-interior-dark.jpg" alt="ダークラグジュアリーなプライベート個室" />
+      </div>
+      <div class="salon-box">
+        <span class="eyebrow-gold">SALON</span>
+        <h2 class="sec-serif" style="margin-bottom:10px;">上質な空間で、<br />特別な時間を。</h2>
+        <p style="font-size:13px; color:var(--muted);">
+          天然石と間接照明が織りなす静かなプライベート空間。日常を忘れる上質な時間が、あなたの美しさを研ぎ澄まします。
+        </p>
+        <dl class="salon-dl">
+          <div><dt>ADDRESS</dt><dd data-bind="address">〒107-0062 東京都港区南青山 5-12-8 エクラ南青山 4F（仮）</dd></div>
+          <div><dt>ACCESS</dt><dd data-bind="access">東京メトロ「表参道駅」B1出口より徒歩3分</dd></div>
+          <div><dt>HOURS</dt><dd data-bind="hours">10:00 – 21:00（最終受付 20:00 / 不定休）</dd></div>
+          <div><dt>MEDICAL</dt><dd data-bind="medical">表参道スキンクリニック（医療提携・仮）</dd></div>
+        </dl>
+        <div>
+          <button type="button" class="btn-dark-pill" data-open-reserve="FACIAL">プライベートスイートを予約 &rsaquo;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ftr">
+    <div class="ftr-inner">
+      <div>
+        <span class="logo" data-bind="brandName">SÉLÈNE</span>
+        <span style="margin-left:18px; font-family:var(--font-en); font-size:13px; letter-spacing:0.18em; color:var(--muted);">BEAUTY, BE YOURSELF.</span>
+      </div>
+      <button type="button" class="btn-dark-pill" data-open-reserve="LED">ご予約はこちら &rsaquo;</button>
+    </div>
+    <div class="ftr-copy">
+      <span data-bind="address">〒107-0062 東京都港区南青山 5-12-8 エクラ南青山 4F（仮）</span>
+      <span>© 2026 <span data-bind="brandName">SÉLÈNE</span> Dark Luxury Concept (Demo 03)</span>
+    </div>
+  </footer>
+
+  <script src="../assets/salon-data.js"></script>
+  <script src="../assets/salon-common.js"></script>
+</body>
+</html>
