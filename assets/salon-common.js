@@ -181,9 +181,11 @@
             <div class="sl-form-row">
               <label class="sl-form-label">ご希望メニュー</label>
               <select class="sl-form-select" name="menu">
-                <option value="EYE｜眉毛デザイン・HBL（¥5,800）">EYE｜眉毛デザイン・HBL（¥5,800）</option>
                 <option value="LED｜CLEAR LED 脱毛（¥4,400〜）">LED｜CLEAR LED 脱毛（¥4,400〜）</option>
-                <option value="FACIAL｜毛穴洗浄 & 水光ピーリング（¥8,800）">FACIAL｜毛穴洗浄 & 水光ピーリング（¥8,800）</option>
+                <option value="FACIAL｜毛穴洗浄 & 水光フェイシャル（¥8,800）">FACIAL｜毛穴洗浄 & 水光フェイシャル（¥8,800）</option>
+                <option value="AROMA｜南国アロマボディケア（¥9,500）">AROMA｜南国アロマボディケア（¥9,500）</option>
+                <option value="HEADSPA｜ドライヘッドスパ（¥6,800）">HEADSPA｜ドライヘッドスパ（¥6,800）</option>
+                <option value="EYE｜眉毛デザイン・HBL（¥5,800）">EYE｜眉毛デザイン・HBL（¥5,800）</option>
                 <option value="BODY｜巡りボディケア（¥9,500）">BODY｜巡りボディケア（¥9,500）</option>
               </select>
             </div>
@@ -266,6 +268,16 @@
       btn.addEventListener("click", (e) => {
         e.preventDefault();
         openModal(btn.getAttribute("data-open-reserve"));
+      });
+    });
+
+    document.querySelectorAll("[data-open-line]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        formWrap.style.display = "none";
+        doneWrap.style.display = "block";
+        doneSummary.innerHTML = `<strong>LINE公式アカウント予約（デモ）</strong><br>友だち追加後、トーク画面の「予約メニュー」から24時間いつでも空き状況のご確認・ご予約が可能です。`;
+        modal.classList.add("is-open");
       });
     });
   }
